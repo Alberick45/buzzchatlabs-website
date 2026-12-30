@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=3f1e39c4-2dfb-41d5-8ae6-4b4f8938a9fb
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<title>Merry Christmas from BuzzChat Labs</title>
+<meta name="claude:search" content="An interactive Christmas card from BuzzChat Labs, a student builder community in Ghana. A night-blue scene with falling candy and snow, Santa’s sleigh, twinkling lights and looping synthesised carols. Tap the envelope, then light up the memory tree to relive the community’s year, open gift boxes for awards, see the Build Weekend countdown and play Santa’s Ride, a Christmas delivery game.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#081d44">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#e8f1ff;--bg2:#cfe3ff;--panel:#fff;--ink:#0a2a5a;--muted:#46618a;--blue:#1f6feb;--red:#d62839;--green:#1e8f5a;--gold:#c98a00;--line:#c4d7f3;--snow:rgba(31,111,235,.35);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#081d44;--bg2:#0d3470;--panel:#0f2f66;--ink:#eef4ff;--muted:#b9cdee;--blue:#6aa8ff;--red:#ff6b7a;--green:#46c488;--gold:#ffd166;--line:#244a8c;--snow:rgba(255,255,255,.85);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#081d44;--bg2:#0d3470;--panel:#0f2f66;--ink:#eef4ff;--muted:#b9cdee;--blue:#6aa8ff;--red:#ff6b7a;--green:#46c488;--gold:#ffd166;--line:#244a8c;--snow:rgba(255,255,255,.85);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);background-image:linear-gradient(var(--bg),var(--bg2));background-attachment:fixed;color:var(--ink);font:400 17px/1.55 Inter,system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:0}
+.lights{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-around;z-index:2;pointer-events:none;padding-top:env(safe-area-inset-top,0px)}
+.lights i{width:12px;height:18px;border-radius:50% 50% 55% 55%;margin-top:6px;animation:tw 1.6s ease-in-out infinite}
+@keyframes tw{50%{opacity:.35;transform:scale(.85)}}
+.sleigh{position:fixed;top:14%;left:-220px;font-size:42px;white-space:nowrap;z-index:1;pointer-events:none;animation:fly 16s linear infinite}
+@keyframes fly{0%{transform:translate(0,0)}50%{transform:translate(55vw,-26px)}100%{transform:translate(calc(100vw + 260px),10px)}}
+main{position:relative;z-index:3;max-width:580px;margin:0 auto;padding:34px 20px 60px}
+h1,h2,h3{font-family:Fredoka,system-ui,sans-serif;line-height:1.1;margin:0}
+h2{font-size:30px;margin:46px 0 8px;text-align:center}
+.sub{text-align:center;color:var(--muted);margin:0 0 16px}
+.cane{height:10px;border-radius:6px;background:repeating-linear-gradient(45deg,var(--red) 0 12px,#fff 12px 24px);margin:26px 0}
+.tools{position:fixed;top:calc(40px + env(safe-area-inset-top,0px));right:10px;z-index:6;display:flex;gap:8px}
+.tb{padding:8px 14px;border-radius:999px;border:2px solid var(--blue);background:var(--panel);color:var(--ink);font:600 14px Fredoka,sans-serif;cursor:pointer}
+.now{position:fixed;left:10px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:6;font:500 13px Inter,sans-serif;color:var(--muted);background:var(--panel);border:1px solid var(--line);padding:4px 10px;border-radius:999px}
+.stage{min-height:84vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center}
+.stage h1{font-size:42px}.stage h1 b{color:var(--blue)}
+.eyebrow{font:600 14px Fredoka,sans-serif;letter-spacing:.14em;color:var(--red);text-transform:uppercase}
+.env{position:relative;width:min(300px,78vw);height:200px;cursor:pointer;perspective:800px;animation:bob 2.2s ease-in-out infinite}
+.env.open{animation:none}
+.eb{position:absolute;inset:0;background:var(--red);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.3);border:3px solid #fff}
+.ef{position:absolute;left:3px;right:3px;top:3px;height:110px;background:#a81e2c;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .6s}
+.env.open .ef{transform:rotateX(180deg)}
+.seal{position:absolute;left:50%;top:86px;width:48px;height:48px;margin-left:-24px;border-radius:50%;background:#ffd166;color:#1146a8;font:700 17px Fredoka,sans-serif;display:grid;place-items:center;border:3px solid #fff;transition:opacity .3s}
+.env.open .seal{opacity:0}
+@keyframes bob{50%{transform:translateY(-9px) rotate(-1.5deg)}}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+#card.in{animation:up .8s ease both}
+.hero{text-align:center}.hero h1{font-size:42px}.hero h1 span{color:var(--red)}.santa{font-size:70px;display:inline-block;animation:bob 1.8s ease-in-out infinite}
+.panel{background:var(--panel);border:2px solid var(--line);border-radius:20px;padding:22px;margin:18px 0}
+.quote{font-size:19px;line-height:1.6;margin:0}.sign{font:600 20px Fredoka,sans-serif;margin:14px 0 0;color:var(--green)}
+#tree{position:relative;width:min(320px,86vw);aspect-ratio:300/340;margin:8px auto}
+#tree svg{width:100%;height:100%}
+.orn{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:3px solid #fff;cursor:pointer;padding:0;animation:tw 2s ease-in-out infinite;box-shadow:0 0 10px rgba(255,255,255,.6)}
+.orn.seen{animation:none;box-shadow:0 0 16px 4px #ffd166;opacity:1}
+.orn.on{transform:scale(1.35);outline:3px solid #ffd166}
+.mem{min-height:132px;text-align:center}
+.date{font:600 13px Fredoka,sans-serif;letter-spacing:.08em;color:var(--red);text-transform:uppercase}
+.mem h3{font-size:23px;margin:3px 0 6px}.mem p{margin:0;color:var(--muted)}
+.nav{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:12px;font:600 14px Fredoka,sans-serif;color:var(--muted)}
+.pc{border-left:6px solid var(--blue)}.pc h3{font-size:22px}
+.by{font:600 13px Fredoka,sans-serif;color:var(--red);margin:2px 0 6px;letter-spacing:.04em}.pc p{margin:0;color:var(--muted)}
+.gifts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gift{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:14px 10px;min-height:118px;text-align:center;cursor:pointer;color:var(--ink);font:500 15px Inter,sans-serif}
+.gift .e{font-size:40px;display:block;animation:bob 2s ease-in-out infinite}
+.gift b{display:block;font:600 14px Fredoka,sans-serif;color:var(--red);margin:4px 0}
+.gift.open{border-color:var(--gold)}.gift.open .e{animation:none}
+.cd{display:flex;justify-content:center;gap:10px;margin:10px 0}
+.cd div{background:var(--blue);color:#fff;border-radius:14px;padding:8px 6px;min-width:62px;text-align:center}
+.cd b{font:700 28px Fredoka,sans-serif;display:block}.cd span{font-size:12px}
+.game{background:linear-gradient(135deg,var(--green),#0f6b43);color:#fff;border:0;text-align:center}
+.game h3{font-size:26px}.game p{margin:8px 0 14px}
+.btn{display:inline-block;padding:12px 22px;border-radius:999px;border:0;background:var(--red);color:#fff;font:600 17px Fredoka,sans-serif;cursor:pointer;text-decoration:none}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--blue)}.btn.w{background:#fff;color:#0f6b43}
+.cta{text-align:center;margin-top:28px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.thanks{text-align:center}.thanks p{margin:6px 0;color:var(--muted)}.thanks b{color:var(--ink)}
+.foot{text-align:center;font:600 15px Fredoka,sans-serif;color:var(--muted);margin-top:34px}
+.credit{text-align:center;font:400 12px Inter,sans-serif;color:var(--muted);margin-top:10px;line-height:1.5}
+.credit a{color:var(--muted)}
+@media (max-width:420px){.gifts{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.env,.santa,.sleigh,.orn,.gift .e,.lights i{animation:none}#card.in{animation:none}.ef{transition:none}}
+</style></head><body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="lights" id="lights" aria-hidden="true"></div>
+<div class="sleigh" aria-hidden="true">🦌🦌🛷🎅</div>
+<div class="tools"><button class="tb" id="mute" type="button">♪ Music</button><button class="tb" id="next" type="button">Next ⏭</button></div>
+<div class="now" id="now">Tap anywhere to start the carols</div>
+<main>
+<section class="stage" id="stage">
+<div class="eyebrow">Season’s greetings</div>
+<h1>BuzzChat <b>Labs</b></h1>
+<div class="env" id="env" role="button" tabindex="0" aria-label="Open your Christmas card"><div class="eb"></div><div class="ef"></div><div class="seal">BC</div></div>
+<p><b>To: the BuzzChat family</b><br>Tap the envelope to unwrap your card</p>
+</section>
+
+<div id="card" hidden>
+<section class="hero"><span class="santa" aria-hidden="true">🎅</span><div class="eyebrow">Christmas 2026</div><h1>Merry Christmas, <span>BuzzChat family!</span></h1></section>
+<div class="cane"></div>
+<section class="panel"><p class="quote">This year we went from an idea to teams, games, a competition and a Cup. Thank you for showing up, asking the “silly” questions, sharing half-finished work and cheering each other on. Whether you wrote your first line of code or your thousandth, you belong here. Eat well, rest well, and come back ready to build.</p><p class="sign">Build. Share. Win. 🎄</p></section>
+
+<h2>Light up our year</h2><p class="sub">Tap the glowing baubles to relive our memories</p>
+<div id="tree"><svg viewBox="0 0 300 340" aria-hidden="true"><polygon points="150,35 105,115 195,115" fill="#1e8f5a"/><polygon points="150,85 85,185 215,185" fill="#17a266"/><polygon points="150,140 60,255 240,255" fill="#1e8f5a"/><rect x="135" y="255" width="30" height="42" fill="#7b4a22"/><polygon points="150,8 156,24 173,24 160,34 165,51 150,41 135,51 140,34 127,24 144,24" fill="#ffd166"/></svg></div>
+<div class="panel mem" id="mem"></div>
+<div class="nav"><button class="tb" id="prev" type="button">◀</button><span id="ct"></span><button class="tb" id="nx" type="button">▶</button></div>
+
+<div class="cane"></div>
+<h2>What we built</h2>
+<div class="panel pc"><h3>Christmas Wish Bridge</h3><div class="by">TEAM 5 · FIRST BUILD-OFF WINNER</div><p>Connects people with Christmas wishes to donors and volunteers, plus a Memory Tree for sharing photos and messages.</p></div>
+<div class="panel pc"><h3>Christmas Hot Potato</h3><div class="by">THE SQUAD</div><p>A screen-free party game in a gift box, with a hidden random timer, glowing lights and a siren.</p></div>
+<div class="panel pc"><h3>Bugdelve</h3><div class="by">SHOW &amp; TELL</div><p>A multiplayer dungeon where you solve bugs to get through each floor.</p></div>
+<div class="panel pc"><h3>The Programmers Arcade</h3><div class="by">GAME JAM NIGHTS</div><p>Our shared home for ideas and games: draw a maker, play, rank, repeat.</p></div>
+
+<h2>Open your gifts</h2><p class="sub">Tap a box to unwrap this year’s fun awards</p>
+<div class="gifts" id="gifts"></div>
+
+<h2>Build Weekend ends in</h2><p class="sub">Christmas Edition · Sunday 27 Dec, 4:00 PM</p>
+<div class="cd" id="cd" aria-live="off"></div>
+
+<div class="panel game"><h3>🎮 Play Santa’s Ride</h3><p>Ride Santa’s aboboyaa through a Ghana-style town and deliver the gifts before time runs out.</p><a class="btn w" href="https://santas-ride.vercel.app/" target="_blank" rel="noopener">Play now</a></div>
+
+<div class="panel"><b>What’s next</b><ul><li>🏆 <b>Season 1</b> of the Buzzchat Cup is on, and Team 5 starts as Christmas Champions.</li><li>📅 <b>29 to 31 January:</b> the first monthly Build Weekend (planned).</li><li>🌱 New to all this? Pick a field you’re curious about and ask. There’s always room for you.</li></ul></div>
+<div class="panel thanks"><h3>With gratitude</h3><p><b>Albert, Marvin and Mr Asare</b><br>for organising and keeping the family going</p><p><b>Team leads and judges</b><br>for guiding, scoring and cheering</p><p><b>Every builder</b><br>who posted something, even half-finished</p></div>
+<div class="cta"><a class="btn" href="https://t.me/+Uib0xAXVjV03N2Q8" target="_blank" rel="noopener">Join BuzzChat Labs</a><button class="btn alt" id="share" type="button">Share greeting link</button><button class="btn alt" id="reseal" type="button">Seal envelope</button></div>
+<p class="foot">Made with love by BuzzChat Labs · Build. Share. Win.</p>
+<p class="credit">Music: “Jingle Bells” &amp; “We Wish You a Merry Christmas” by Kevin MacLeod (<a href="https://incompetech.com/" target="_blank" rel="noopener">incompetech.com</a>), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. “Silent Night” &amp; “Joy to the World” — public domain (LibriVox).</p>
+</div>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+/* string lights */
+const L=$("#lights"),LC=["#ff4d5e","#ffd166","#46c488","#6aa8ff"];
+for(let i=0;i<18;i++){const e=document.createElement("i");e.style.background=LC[i%4];e.style.boxShadow="0 0 10px "+LC[i%4];e.style.animationDelay=(i*.17)+"s";L.appendChild(e)}
+/* envelope */
+const env=$("#env"),card=$("#card"),stage=$("#stage");
+function openCard(){if(env.classList.contains("open"))return;env.classList.add("open");setTimeout(()=>{stage.hidden=true;card.hidden=false;card.classList.add("in");scrollTo(0,0)},750)}
+env.addEventListener("click",openCard);
+env.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openCard()}});
+$("#reseal").addEventListener("click",()=>{card.hidden=true;card.classList.remove("in");env.classList.remove("open");stage.hidden=false;scrollTo(0,0)});
+$("#share").addEventListener("click",async e=>{const b=e.currentTarget,u=location.href;
+ try{if(navigator.share){await navigator.share({title:"Merry Christmas from BuzzChat Labs",text:"A Christmas card from BuzzChat Labs",url:u});return}
+ await navigator.clipboard.writeText(u);b.textContent="Link copied"}catch(_){b.textContent="Copy the link from your address bar"}
+ setTimeout(()=>b.textContent="Share greeting link",2600)});
+/* memory tree */
+const MEM=[["July","The first Labs Assistant","A directory bot opens its doors, our first step towards a community of builders."],
+["Mid December","Teams are born","Members are shared into Teams 1 to 5, each with two leads, and the family rules go up: no one is a boss."],
+["14 December","First game night","The Arcade draws its first game, Bugdelve, and we all try to join with a room code."],
+["17 December","Show & Tell opens","A Team 5 build is shared for everyone to play."],
+["19 December","The Christmas Build-Off","One day, one challenge: build something that makes Christmas better for someone."],
+["22 December","And the winner is…","Christmas Wish Bridge takes the first Build-Off, with Christmas Hot Potato close behind."],
+["23 December","The Handbook arrives","Everything about how we work in one place, plus a Learn Together lane for anyone new."],
+["25 to 27 December","Build Weekend: Christmas Edition","From Friday 8 PM to Sunday 4 PM, we build again."]];
+const POS=[[50,29],[44,42],[57,44],[36,60],[51,56],[65,62],[43,72],[59,73]],OC=["#ff4d5e","#ffd166","#6aa8ff","#ff4d5e","#ffffff","#ffd166","#6aa8ff","#ff4d5e"];
+let mi=0;const orns=[];
+MEM.forEach((m,i)=>{const b=document.createElement("button");b.className="orn";b.type="button";b.setAttribute("aria-label",m[1]);b.style.left=POS[i][0]+"%";b.style.top=POS[i][1]+"%";b.style.background=OC[i];b.style.animationDelay=(i*.25)+"s";b.addEventListener("click",()=>show(i));$("#tree").appendChild(b);orns.push(b)});
+function show(i){mi=(i+MEM.length)%MEM.length;const m=MEM[mi];$("#mem").innerHTML='<div class="date"></div><h3></h3><p></p>';
+ const q=$("#mem");q.children[0].textContent=m[0];q.children[1].textContent=m[1];q.children[2].textContent=m[2];
+ $("#ct").textContent=(mi+1)+" of "+MEM.length;orns.forEach((o,k)=>o.classList.toggle("on",k===mi));orns[mi].classList.add("seen")}
+$("#prev").addEventListener("click",()=>show(mi-1));$("#nx").addEventListener("click",()=>show(mi+1));show(0);
+/* gifts */
+const G=[["💬","Most messages","Albert, by a mile, and still typing."],["⚡","Fastest builds","Whole projects made in a single day."],["🔍","Plot twist","The Open Arcade button that refused to appear."],["🙋","Question of the year","“Please, what are we doing?” The Handbook has the answer."]];
+G.forEach(g=>{const b=document.createElement("button");b.className="gift";b.type="button";b.innerHTML='<span class="e">🎁</span>Tap to open';
+ b.addEventListener("click",()=>{if(b.classList.contains("open"))return;b.classList.add("open");b.innerHTML='<span class="e"></span><b></b><span></span>';b.children[0].textContent=g[0];b.children[1].textContent=g[1];b.children[2].textContent=g[2]});$("#gifts").appendChild(b)});
+/* countdown (Ghana is UTC+0) */
+const END=Date.UTC(2026,11,27,16,0,0),cd=$("#cd");
+function tick(){let s=Math.max(0,Math.floor((END-Date.now())/1000));const v=[[Math.floor(s/86400),"days"],[Math.floor(s%86400/3600),"hours"],[Math.floor(s%3600/60),"mins"],[s%60,"secs"]];
+ cd.innerHTML=s?v.map(x=>"<div><b>"+String(x[0]).padStart(2,"0")+"</b><span>"+x[1]+"</span></div>").join(""):"<b>Build Weekend has ended. Results soon!</b>"}
+tick();setInterval(tick,1000);
+/* snow + candy */
+const cv=$("#fx"),cx=cv.getContext("2d"),still=matchMedia("(prefers-reduced-motion: reduce)").matches;let W,H;
+function size(){W=cv.width=innerWidth;H=cv.height=innerHeight}addEventListener("resize",size);size();
+const EM=["🍬","🍭","🎁","⭐","🍪","🔔"],P=[];
+for(let i=0;i<60;i++)P.push({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.6,v:.4+Math.random(),d:Math.random()*6});
+for(let i=0;i<16;i++)P.push({x:Math.random()*W,y:Math.random()*H,e:EM[i%6],s:18+Math.random()*14,v:.5+Math.random()*.9,d:Math.random()*6,a:Math.random()*6,w:(Math.random()-.5)*.03});
+function draw(t){cx.clearRect(0,0,W,H);const c=getComputedStyle(document.documentElement).getPropertyValue("--snow");
+ for(const p of P){p.y+=p.v;p.x+=Math.sin(t/1200+p.d)*.5;if(p.y>H+30){p.y=-30;p.x=Math.random()*W}
+  if(p.e){p.a+=p.w;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.font=p.s+"px serif";cx.textAlign="center";cx.fillText(p.e,0,0);cx.restore()}
+  else{cx.fillStyle=c;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill()}}
+ if(!still)requestAnimationFrame(draw)}
+requestAnimationFrame(draw);
+/* carols (real recordings, local bundle) */
+const S=[
+  {t:"Jingle Bells",by:"Kevin MacLeod (CC BY 4.0)",src:"music/jingle-bells.mp3"},
+  {t:"We Wish You a Merry Christmas",by:"Kevin MacLeod (CC BY 4.0)",src:"music/we-wish-you.mp3"},
+  {t:"Silent Night",by:"LibriVox (Public Domain)",src:"music/silent-night.mp3"},
+  {t:"Joy to the World",by:"LibriVox (Public Domain)",src:"music/joy-to-the-world.mp3"}
+];
+let si=0,started=false,on=false,audio=new Audio();
+audio.preload="auto";
+function setStatus(){const s=S[si];$("#now").textContent=(on?"♪ ":"⏸ ")+s.t+" — "+s.by}
+function load(i,autoplay){si=(i+S.length)%S.length;audio.src=S[si].src;audio.load();setStatus();if(autoplay)audio.play().catch(()=>{$("#now").textContent="Tap ♪ Music to play"})}
+audio.addEventListener("ended",()=>load(si+1,true));
+audio.addEventListener("error",()=>{$("#now").textContent="Couldn't load carol — tap Next ⏭"});
+function start(){if(started)return;started=true;on=true;load(si,true);$("#mute").textContent="♪ Music"}
+["pointerdown","keydown"].forEach(ev=>addEventListener(ev,start,{once:true}));
+$("#mute").addEventListener("click",()=>{if(!started){start();return}if(on){audio.pause();on=false;$("#mute").textContent="🔇 Music off";setStatus()}else{on=true;audio.play().catch(()=>{});$("#mute").textContent="♪ Music";setStatus()}});
+$("#next").addEventListener("click",()=>{if(!started){start();return}on=true;$("#mute").textContent="♪ Music";load(si+1,true)});
+</script>
+</body></html>
+<script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="3f1e39c4-2dfb-41d5-8ae6-4b4f8938a9fb" data-app-host="app.netlify.com" data-account-tier="free"></script>
