@@ -4,8 +4,10 @@ import Bee, { releaseBee } from "./Bee.jsx";
 import Terminal from "./Terminal.jsx";
 import { HowWeWork, Join, Projects, Resources, Results, ProjectCard } from "./pages.jsx";
 
+import { LatestTips, Tips } from "./Tips.jsx";
+
 const Hive = lazy(() => import("./Hive.jsx"));
-const PAGES = [["", "home"], ["how", "how we work"], ["projects", "projects"], ["resources", "links & videos"], ["results", "results"], ["join", "join"]];
+const PAGES = [["", "home"], ["how", "how we work"], ["projects", "projects"], ["tips", "tips"],["resources", "links & videos"], ["results", "results"], ["join", "join"]];
 const route = () => location.hash.replace("#/", "");
 
 function Countdown() {
@@ -47,6 +49,8 @@ function Home() {
       </div>
 
       <section className="reveal"><div className="banner"><h2>Next Build Weekend</h2><Countdown /></div></section>
+
+      <LatestTips />
 
       <section><h2 className="reveal">What we do</h2><div className="grid">
         {[["</>", "Build in teams", "Pick something you are curious about and work on it with your team."],
@@ -91,7 +95,7 @@ export default function App() {
     return () => { io.disconnect(); changes.disconnect(); };
   }, []);
 
-  const Page = { how: HowWeWork, projects: Projects, resources: Resources, results: Results, join: Join }[page] || Home;
+  const Page = { how: HowWeWork, projects: Projects, resources: Resources, results: Results, join: Join, tips: Tips }[page] || Home;
 
   return (
     <>

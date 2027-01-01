@@ -6,6 +6,10 @@
 export default {
   telegram: "https://t.me/+Uib0xAXVjV03N2Q8",
 
+  // Address of the Telegram bot on Render, e.g. "https://your-service.onrender.com".
+  // Daily tips appear on the site once this is filled in.
+  tipsApi: "https://buzzchatlabsassistant.onrender.com",
+
   nextBuildWeekend: {
     label: "29 to 31 January 2027",
     start: "2027-01-29T00:00:00Z",   // countdown target (Ghana time = UTC)
